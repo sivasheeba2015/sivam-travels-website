@@ -1969,13 +1969,14 @@ document.addEventListener('DOMContentLoaded', () => {
             ].join('\n');
 
             // Open WhatsApp Web
-            const whatsappUrl =
-                'https://web.whatsapp.com/send?phone=' +
-                phoneTarget +
-                '&text=' +
-                encodeURIComponent(message);
+            // Open WhatsApp mobile app or WhatsApp Web
+const whatsappUrl =
+    'https://wa.me/' +
+    phoneTarget +
+    '?text=' +
+    encodeURIComponent(message);
 
-            const whatsappWindow = window.open(whatsappUrl, '_blank');
+window.open(whatsappUrl, '_blank');
 
             // Fallback if browser blocks the new tab
             if (!whatsappWindow) {
